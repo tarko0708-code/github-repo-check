@@ -4,9 +4,9 @@ import { scoreRepo } from './score.js';
  * 配置（上线前由组长替换）
  * ============================================================ */
 const CONFIG = {
-  // TODO: 爱发电账号开通后替换为真实商品链接
-  afdianPro: 'https://afdian.com/a/REPLACE_ME',
-  afdianSupport: 'https://afdian.com/a/REPLACE_ME',
+  // 爱发电商品页（Pro 解锁码）；换商品时只改这两行
+  buyPro: 'https://afdian.com/item/ed6bca9cf17811f18722525400c8052f',
+  buySupport: 'https://afdian.com/a/tarkio',
   // Pro 解锁码（SHA-256）。已发放的码泄露后整体换一批即可。
   proHashes: [
     '033346c6f992e1df39651e2981263bf31a947763b43002fddedd4fe0fc3c7a42', // REPOCHECK-2026-PRO
@@ -17,7 +17,7 @@ const CONFIG = {
 };
 
 const $ = (sel) => document.querySelector(sel);
-const afdianReady = () => !CONFIG.afdianPro.includes('REPLACE_ME');
+const paymentReady = () => !CONFIG.buyPro.includes('REPLACE_ME');
 const state = { report: null, loading: false, unlocked: false };
 
 /* ============================================================
@@ -319,8 +319,8 @@ function renderPro(r) {
         <input id="code-input" type="text" placeholder="REPOCHECK-XXXX-XX" spellcheck="false" autocomplete="off">
         <button class="btn" id="unlock-btn" type="button">解锁</button>
       </div>
-      <p style="margin-top:12px">${afdianReady()
-        ? `<a href="${CONFIG.afdianPro}" target="_blank" rel="noopener">前往爱发电解锁 Pro（¥19.9，一次买断）</a>`
+      <p style="margin-top:12px">${paymentReady()
+        ? `<a href="${CONFIG.buyPro}" target="_blank" rel="noopener">前往爱发电解锁 Pro（¥19.9，一次买断）</a>`
         : 'Pro 完整报告即将开放，当前版本免费使用。'}</p>
     </div>`;
   $('#unlock-btn').addEventListener('click', tryUnlock);
@@ -633,9 +633,9 @@ async function handleSubmit(e) {
 }
 
 function boot() {
-  if (afdianReady()) {
-    $('#afdian-support').href = CONFIG.afdianSupport;
-    $('#afdian-pro').href = CONFIG.afdianPro;
+  if (paymentReady()) {
+    $('#buy-support').href = CONFIG.buySupport;
+    $('#buy-pro').href = CONFIG.buyPro;
   } else {
     const support = document.querySelector('#support');
     if (support) support.hidden = true;
