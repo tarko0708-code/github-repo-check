@@ -1,0 +1,27 @@
+{
+  "repo": {
+    "full_name": "demo-user/tiny-tool",
+    "html_url": "https://github.com/demo-user/tiny-tool",
+    "description": "把 CSV 转成 Markdown 表格的命令行小工具，支持管道与本地文件",
+    "stargazers_count": 42,
+    "forks_count": 6,
+    "language": "Python",
+    "license": { "spdx_id": "MIT", "name": "MIT License" },
+    "topics": ["cli", "csv", "markdown", "python"],
+    "homepage": null,
+    "pushed_at": "2026-11-28T10:00:00Z",
+    "created_at": "2025-09-01T10:00:00Z",
+    "default_branch": "main",
+    "open_issues_count": 3
+  },
+  "readme": "# tiny-tool\n\n把 CSV 转成 Markdown 表格的命令行小工具，支持管道输入与本地文件，零依赖。\n\n## 安装\n\n```bash\npip install tiny-tool\n```\n\n## 快速开始\n\n```bash\ntiny-tool data.csv\ntiny-tool data.csv --align center --max-width 40\ncat data.csv | tiny-tool -\n```\n\n## 效果\n\n![demo](https://example.com/demo.png)\n\n## 参数\n\n- `--align` 对齐方式：left / center / right\n- `--max-width` 单元格最大宽度\n- `--header` 是否保留表头\n\n## 常见问题\n\n**数据里有中文怎么办？** 会按显示宽度对齐，不会错位。\n\n**支持 TSV 吗？** 加 `--sep` 参数即可。\n",
+  "rootNames": ["README.md", "LICENSE", "pyproject.toml", ".gitignore", "tests", "CHANGELOG.md"],
+  "workflows": [],
+  "releases": [],
+  "contributors": [
+    { "login": "demo-user", "contributions": 87 },
+    { "login": "helper", "contributions": 14 }
+  ],
+  "latestCommitDate": "2026-11-28T10:00:00Z",
+  "topics": ["cli", "csv", "markdown", "python"]
+}
