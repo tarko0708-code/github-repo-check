@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仓库体检 · RepoCheck — 10 秒看清 GitHub 仓库健康度</title>
+<meta name="description" content="输入任意公开 GitHub 仓库，10 秒生成体检报告：文档、工程、活跃度、社区、可发现性五维评分，并给出可执行的改进清单。纯前端运行，数据不离开浏览器。">
+<meta property="og:title" content="仓库体检 · RepoCheck">
+<meta property="og:description" content="10 秒给 GitHub 仓库做一次体检：五维评分 + 可执行的改进清单。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tarko0708-code.github.io/github-repo-check/">
+<meta property="og:site_name" content="仓库体检 RepoCheck">
+<meta property="og:image" content="https://tarko0708-code.github.io/github-repo-check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="仓库体检 RepoCheck — 10 秒看清 GitHub 仓库健康度">
+<meta name="twitter:description" content="五维 24 项检查，免费，纯前端运行。">
+<meta name="twitter:image" content="https://tarko0708-code.github.io/github-repo-check/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication",
+ "name":"仓库体检 RepoCheck","applicationCategory":"DeveloperApplication",
+ "operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+ "description":"10 秒给 GitHub 仓库做体检：文档、工程、活跃度、社区、可发现性五维 24 项检查，附可执行的改进清单。"}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236366f1'/%3E%3Cpath d='M28 52l14 14 30-32' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./">
+    <span class="logo" aria-hidden="true">✓</span>
+    <span class="brand-cn">仓库体检</span>
+    <span class="brand-en">RepoCheck</span>
+  </a>
+  <nav class="nav">
+    <a href="#how">评分标准</a>
+    <a href="#faq">常见问题</a>
+    <a class="nav-cta" href="#support">支持项目</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">GITHUB REPO HEALTH CHECK</p>
+    <h1>10 秒，给你的 GitHub 仓库<br>做一次<span class="hl">体检</span></h1>
+    <p class="sub">文档、工程、活跃度、社区、可发现性——5 个维度 20+ 项检查。<br>拿到分数、短板和一份能照着做的改进清单。</p>
+
+    <form id="repo-form" class="repo-form" autocomplete="off">
+      <input id="repo-input" type="text" inputmode="url" spellcheck="false"
+             placeholder="owner/repo 或 https://github.com/owner/repo" aria-label="GitHub 仓库地址">
+      <button type="submit" id="submit-btn">开始体检</button>
+    </form>
+    <div class="examples" id="examples">
+      试试：
+      <button type="button" class="chip" data-repo="duckdb/duckdb">duckdb/duckdb</button>
+      <button type="button" class="chip" data-repo="521xueweihan/HelloGitHub">HelloGitHub</button>
+      <button type="button" class="chip" data-repo="tiangolo/fastapi">fastapi</button>
+      <button type="button" class="chip" data-repo="your-name/your-repo">我自己的仓库</button>
+      <a class="chip" href="?demo=1">看示例报告</a>
+    </div>
+    <p class="privacy">🔒 纯前端运行：只在你的浏览器里调用 GitHub 公共 API，不上传、不存储仓库数据。</p>
+  </section>
+
+  <section id="status" class="status" hidden aria-live="polite"></section>
+
+  <section id="result" class="result" hidden>
+    <div id="report-head" class="report-head"></div>
+    <div id="dims" class="dims"></div>
+    <div id="issues" class="issues"></div>
+    <div id="pro" class="pro"></div>
+    <div id="actions" class="actions"></div>
+  </section>
+
+  <section id="how" class="explain">
+    <h2>评分标准（公开可复核）</h2>
+    <div class="grid-5">
+      <div class="explain-item"><b>文档 · 25</b><span>README 完整性、安装/使用章节、代码示例、结构、视觉</span></div>
+      <div class="explain-item"><b>工程 · 25</b><span>许可证、CI、测试、依赖清单、.gitignore</span></div>
+      <div class="explain-item"><b>活跃度 · 20</b><span>最近提交、提交总量、Release、项目年龄</span></div>
+      <div class="explain-item"><b>社区 · 15</b><span>简介、Topics、贡献者、Stars</span></div>
+      <div class="explain-item"><b>可发现性 · 15</b><span>主页、徽章、docs、CHANGELOG、一句话简介</span></div>
+    </div>
+    <p class="note">全部检查项与权重见仓库内 <code>docs/score-rules.md</code>。评分只反映「仓库作为公开项目是否易读、可信、可被发现」，不代表代码质量本身。</p>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>常见问题</h2>
+    <details><summary>为什么我的高分仓库分数不高？</summary><p>本工具测量的是「陌生人对仓库的第一印象与可协作性」，不是代码质量。私有项目、内部仓库不在评估范围。</p></details>
+    <details><summary>数据会被上传吗？</summary><p>不会。所有请求由你的浏览器直连 <code>api.github.com</code>，站点没有后端。评分结果只保存在本机浏览器缓存里 1 小时，用于减少 API 调用。</p></details>
+    <details><summary>提示 API 限流怎么办？</summary><p>GitHub 未登录接口每小时 60 次。等几分钟再试即可，已查过的仓库会命中本地缓存。</p></details>
+    <details><summary>免费版和 Pro 版有什么区别？</summary><p>免费版给总分、五维分数和 3 条最关键的问题；Pro 解锁全部检查项、90 天改进路线、README 徽章和 PDF 导出。</p></details>
+  </section>
+
+  <section id="support" class="support">
+    <h2>支持这个项目</h2>
+    <p>工具免费、无广告、无追踪。如果它帮你省下了时间，可以通过下面的方式支持维护，或解锁完整报告。</p>
+    <div class="support-actions">
+      <a class="btn ghost" id="afdian-support" href="#" target="_blank" rel="noopener">赞助一杯咖啡</a>
+      <a class="btn ghost" id="afdian-pro" href="#" target="_blank" rel="noopener">解锁 Pro 完整报告</a>
+    </div>
+    <p class="note">链接跳转到爱发电完成支付与交付，本站不处理任何支付信息。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>仓库体检 RepoCheck · 非 GitHub 官方工具 · 数据来自 GitHub 公共 API</p>
+  <p class="muted">由一群不想让 README 烂尾的人维护</p>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
