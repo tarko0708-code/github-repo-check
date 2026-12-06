@@ -6,7 +6,7 @@
 > 10 秒给任意公开 GitHub 仓库做一次体检：**五个维度、24 项检查、一份能照着做的改进清单。**
 > 纯前端运行，无后端、无账号、无追踪。
 
-**在线使用**：https://`<GH_USER>`.github.io/github-repo-check/
+**在线使用**：https://tarko0708-code.github.io/github-repo-check/
 
 ## 为什么做这个
 
@@ -32,10 +32,10 @@
 
 ## 使用
 
-打开站点，输入 `owner/repo` 或完整 GitHub 链接即可。没有想好查哪个仓库？先看[示例报告](https://`<GH_USER>`.github.io/github-repo-check/?demo=1)。也可以直接带参数：
+打开站点，输入 `owner/repo` 或完整 GitHub 链接即可。没有想好查哪个仓库？先看[示例报告](https://tarko0708-code.github.io/github-repo-check/?demo=1)。也可以直接带参数：
 
 ```
-https://`<GH_USER>`.github.io/github-repo-check/?repo=duckdb/duckdb
+https://tarko0708-code.github.io/github-repo-check/?repo=duckdb/duckdb
 ```
 
 ## 隐私
