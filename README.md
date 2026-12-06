@@ -75,8 +75,10 @@ python3 tests/test_deploy.py  # 部署脚本端到端测试（本地 mock API，
 
 当前 v0.1 完全免费：总分、五维分数、全部检查项状态、Top 3 问题与修复建议、分享卡。
 
-规划中（尚未开放）：
-- Pro：全部检查项修复方案、90 天改进路线、README 徽章、PDF 导出
+Pro（已上线）：
+- 全部检查项修复方案、90 天改进路线、PDF 导出：https://afdian.com/item/ed6bca9cf17811f18722525400c8052f（¥19.9）
+
+规划中：
 - 人工深度诊断：体检报告 + README 重写 + 结构优化建议
 
 如果你希望它长期维护，可以先在 Issue 里提需求；付费入口开放后会在这里更新。
@@ -86,7 +88,7 @@ python3 tests/test_deploy.py  # 部署脚本端到端测试（本地 mock API，
 如果这个工具帮你省了时间，可以在爱发电支持维护，或购买 Pro 解锁完整报告：
 
 - 爱发电主页：https://afdian.com/a/tarkio
-- Pro 解锁码（¥19.9，一次买断）：即将开放
+- Pro 解锁码（¥19.9，一次买断）：https://afdian.com/item/ed6bca9cf17811f18722525400c8052f
 
 支持会用于维护检查项、更新评分规则与站点成本。
 
