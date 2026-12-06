@@ -41,6 +41,8 @@ FILES = [
     "docs/demo.json",
     "docs/.nojekyll",
     "docs/og.png",
+    "docs/buy.html",
+    "docs/assets/wechat-pay.jpg",
     "tests/score.test.mjs",
     "tests/test_deploy.py",
     "tests/live-check.mjs",
