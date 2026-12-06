@@ -4,9 +4,9 @@ import { scoreRepo } from './score.js';
  * 配置（上线前由组长替换）
  * ============================================================ */
 const CONFIG = {
-  // 爱发电商品页（Pro 解锁码）；换商品时只改这两行
-  buyPro: 'https://afdian.com/item/ed6bca9cf17811f18722525400c8052f',
-  buySupport: 'https://afdian.com/a/tarkio',
+  // 购买页（Pro 解锁码）；换收款方式时只改这两行
+  buyPro: './buy.html',
+  buySupport: './buy.html',
   // Pro 解锁码（SHA-256）。已发放的码泄露后整体换一批即可。
   proHashes: [
     '033346c6f992e1df39651e2981263bf31a947763b43002fddedd4fe0fc3c7a42', // REPOCHECK-2026-PRO
@@ -314,13 +314,13 @@ function renderPro(r) {
     <h3>🔒 完整报告（Pro）</h3>
     <p class="lead">免费版给了分数和 Top 3 问题；Pro 解锁其余 ${Math.max(0, r.issues.length - 3)} 项修复方案、90 天排序路线与 PDF 导出。</p>
     <div class="lock-box">
-      <p>已购买？输入解锁码（爱发电付款后自动回复里包含）：</p>
+      <p>已购买？输入解锁码（购买页付款后邮件里包含）：</p>
       <div class="code-row">
         <input id="code-input" type="text" placeholder="REPOCHECK-XXXX-XX" spellcheck="false" autocomplete="off">
         <button class="btn" id="unlock-btn" type="button">解锁</button>
       </div>
       <p style="margin-top:12px">${paymentReady()
-        ? `<a href="${CONFIG.buyPro}" target="_blank" rel="noopener">前往爱发电解锁 Pro（¥19.9，一次买断）</a>`
+        ? `<a href="${CONFIG.buyPro}" target="_blank" rel="noopener">前往购买页解锁 Pro（¥19.9，一次买断）</a>`
         : 'Pro 完整报告即将开放，当前版本免费使用。'}</p>
     </div>`;
   $('#unlock-btn').addEventListener('click', tryUnlock);
