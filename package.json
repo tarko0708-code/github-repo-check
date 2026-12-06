@@ -1,0 +1,13 @@
+{
+  "name": "github-repo-check",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "10 秒给 GitHub 仓库做体检：五维 24 项检查 + 可执行的改进清单",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --directory docs",
+    "test": "node tests/score.test.mjs",
+    "test:deploy": "python3 tests/test_deploy.py"
+  },
+  "license": "MIT"
+}
