@@ -1,6 +1,10 @@
 .DS_Store
 node_modules/
+__pycache__/
 *.log
-launch/
 .secrets/
 .env
+dist/
+# 内部运营文档不随仓库发布
+launch/*.md
+launch/metrics.csv
