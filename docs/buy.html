@@ -15,38 +15,45 @@
   .price { font-size: 30px; font-weight: 800; margin: 6px 0 4px; }
   .price span { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 8px; }
   .buy-card {
-    margin: 22px 0; padding: 20px 22px; border-radius: 16px;
+    margin: 18px 0; padding: 20px 22px; border-radius: 16px;
     border: 1px solid var(--border); background: var(--card);
   }
   .buy-card h2 { font-size: 17px; margin: 0 0 10px; }
-  .buy-card ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+  .buy-card ul, .buy-card ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
   .buy-card li { margin: 5px 0; }
   .qr-box { text-align: center; margin-top: 14px; }
   .qr-box img {
-    width: min(300px, 78vw); border-radius: 12px; border: 1px solid var(--border);
+    width: min(280px, 74vw); border-radius: 12px; border: 1px solid var(--border);
     background: #fff; padding: 8px;
   }
   .qr-hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
-  .mail-btn {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
-    padding: 11px 18px; border-radius: 10px; font-weight: 700; color: #fff;
-    background: linear-gradient(135deg, var(--accent), #4f5bd5);
+  .warn {
+    margin: 16px 0; padding: 14px 16px; border-radius: 12px; font-size: 14px; line-height: 1.7;
+    color: #ffe1a8; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);
   }
-  .mail-btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .warn b { color: #ffd166; }
+  .mail-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
+  .mail-addr {
+    font-family: ui-monospace, Menlo, monospace; font-size: 16px; font-weight: 700;
+    color: #fff; background: rgba(0,0,0,.3); padding: 8px 12px; border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .btn-copy {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(255,255,255,.06); color: var(--text); font-size: 13px; cursor: pointer;
+  }
+  .btn-copy:hover { border-color: rgba(124,140,255,.6); }
   .mail-tpl {
-    margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 13px;
+    margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-size: 13px;
     background: rgba(0,0,0,.25); border: 1px solid var(--border); color: #9fb0d8;
     white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace;
   }
-  .steps { display: grid; gap: 6px; }
+  .steps h2 { display: flex; align-items: center; font-size: 17px; margin: 0 0 8px; }
   .steps .num {
     display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
     background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; margin-right: 8px;
   }
-  .steps h2 { display: flex; align-items: center; font-size: 17px; margin: 0 0 8px; }
   .steps p, .steps li { color: var(--muted); font-size: 14px; }
-  .steps ol, .steps ul { margin: 6px 0 0; padding-left: 22px; }
-  .steps li { margin: 5px 0; }
   .faq { margin-top: 26px; }
   .faq h2 { font-size: 17px; margin: 0 0 10px; }
   .faq details {
@@ -56,6 +63,11 @@
   .faq summary { cursor: pointer; font-weight: 600; }
   .faq p { color: var(--muted); font-size: 13.5px; margin: 8px 0 0; }
   .trust { color: #6b7799; font-size: 12.5px; margin-top: 26px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    padding: 9px 16px; border-radius: 999px; font-size: 13px; color: var(--text);
+    background: #1a2340; border: 1px solid var(--border); box-shadow: 0 12px 40px rgba(0,0,0,.5); z-index: 50;
+  }
 </style>
 </head>
 <body>
@@ -76,14 +88,10 @@
   <h1>解锁 Pro 完整报告</h1>
   <p class="price">¥19.9 <span>一次买断，不订阅</span></p>
 
-  <div class="buy-card">
-    <h2>Pro 包含</h2>
-    <ul>
-      <li>全部 24 项检查的逐条修复方案</li>
-      <li>90 天改进路线（第 1 周 / 第 2–4 周 / 第 2–3 月）</li>
-      <li>PDF 报告导出</li>
-      <li>后续评分规则更新免费</li>
-    </ul>
+  <div class="warn">
+    <b>重要：微信收款码不会自动发货。</b><br>
+    付款后请<b>立刻</b>把「付款截图 + GitHub 仓库链接 + 支付时间」发邮件到下方邮箱，
+    否则我们无法知道是谁付的款，也就无法给你发解锁码。
   </div>
 
   <div class="buy-card">
@@ -92,45 +100,55 @@
       <div class="qr-box">
         <img src="assets/wechat-pay.jpg" alt="微信收款码">
       </div>
-      <p class="qr-hint">支付时金额填 19.9；如可填写备注，写你的 GitHub 用户名或仓库名，方便核对。</p>
+      <p class="qr-hint">
+        金额输入 <b>19.9</b>；付款时如果出现「添加备注」，请填<b>你的邮箱前缀</b>（例如 tarko0708），方便我们对账。
+      </p>
     </div>
   </div>
 
   <div class="buy-card">
     <div class="steps">
-      <h2><span class="num">2</span>付款后发邮件</h2>
-      <p>把以下信息发到：<a href="mailto:tarko0708@qq.com?subject=RepoCheck%20Pro%20%E8%B4%AD%E4%B9%B0%E8%AE%B0%E5%BD%95">tarko0708@qq.com</a></p>
+      <h2><span class="num">2</span>付款后 10 分钟内发邮件</h2>
+      <p>把订单信息发到：</p>
+      <div class="mail-line">
+        <span class="mail-addr" id="mail-addr">tarko0708@qq.com</span>
+        <button class="btn-copy" id="copy-mail" type="button">复制邮箱</button>
+        <a class="btn-copy" href="mailto:tarko0708@qq.com?subject=RepoCheck%20Pro%20%E8%B4%AD%E4%B9%B0%E8%AE%B0%E5%BD%95">一键写邮件</a>
+      </div>
+      <p>邮件里请包含：</p>
       <ul>
-        <li>付款成功截图</li>
+        <li>付款成功截图（附件）</li>
         <li>你的 GitHub 仓库链接（或用户名）</li>
-        <li>支付时间</li>
+        <li>支付时间（精确到分钟）</li>
       </ul>
-      <a class="mail-btn" href="mailto:tarko0708@qq.com?subject=RepoCheck%20Pro%20%E8%B4%AD%E4%B9%B0%E8%AE%B0%E5%BD%95&body=%E4%BB%98%E6%AC%BE%E6%88%AA%E5%9B%BE%EF%BC%88%E8%AF%B7%E6%B7%BB%E5%8A%A0%E9%99%84%E4%BB%B6%EF%BC%89%0A%0AGitHub%20%E4%BB%93%E5%BA%93%EF%BC%9A%0A%E6%94%AF%E4%BB%98%E6%97%B6%E9%97%B4%EF%BC%9A">一键写邮件</a>
       <div class="mail-tpl">主题：RepoCheck Pro 购买记录
 正文：
-付款截图（请添加附件）
-GitHub 仓库：https://github.com/你的用户名/仓库名
-支付时间：2026-12-06 22:xx</div>
+1. 付款截图（请添加附件）
+2. GitHub 仓库：https://github.com/你的用户名/仓库名
+3. 支付时间：2026-12-07 09:xx</div>
+      <button class="btn-copy" id="copy-tpl" type="button" style="margin-top:10px">复制邮件模板</button>
     </div>
   </div>
 
   <div class="buy-card">
     <div class="steps">
       <h2><span class="num">3</span>24 小时内收到解锁码</h2>
-      <p>核对付款后，解锁码会回复到你的邮箱。拿到码后：</p>
+      <p>你会先收到一封自动确认邮件（说明已收到订单），核对付款后我们会把解锁码回复到同一邮箱。</p>
+      <p>拿到码后：</p>
       <ol>
         <li>打开<a href="index.html">体检页</a>，输入你的仓库，拿到免费报告</li>
         <li>在「完整报告（Pro）」区域输入解锁码</li>
-        <li>解锁后可以导出 PDF、查看 90 天路线</li>
+        <li>解锁后可导出 PDF、查看 90 天路线</li>
       </ol>
     </div>
   </div>
 
   <div class="faq">
     <h2>常见问题</h2>
+    <details><summary>为什么必须先付款再发邮件？</summary><p>微信个人收款码只通知我到账，拿不到你的邮箱；发邮件才能把「这笔钱」和「这个仓库」对应起来。</p></details>
+    <details><summary>付款了但忘记发邮件怎么办？</summary><p>尽快补发，并在邮件里注明支付时间，我们会核对微信账单后处理。</p></details>
     <details><summary>多久能收到解锁码？</summary><p>人工核对付款，通常几小时内，最长 24 小时（北京时间）。</p></details>
     <details><summary>数字商品能退款吗？</summary><p>解锁码发出后不支持退款；如果码无法使用，会免费补发或全额退款。</p></details>
-    <details><summary>为什么不是自动发货？</summary><p>目前是验证阶段，人工核对付款可以避免支付问题导致的错发；后续会接入自动发货。</p></details>
     <details><summary>可以用支付宝吗？</summary><p>目前只支持微信扫码；需要支付宝请邮件说明。</p></details>
   </div>
 
@@ -141,5 +159,34 @@ GitHub 仓库：https://github.com/你的用户名/仓库名
   <p>仓库体检 RepoCheck · 非 GitHub 官方工具</p>
   <p class="muted">由一群不想让 README 烂尾的人维护</p>
 </footer>
+
+<script>
+  const EMAIL = 'tarko0708@qq.com';
+  const TPL = `主题：RepoCheck Pro 购买记录
+正文：
+1. 付款截图（请添加附件）
+2. GitHub 仓库：https://github.com/你的用户名/仓库名
+3. 支付时间：${new Date().toLocaleString('zh-CN')}`;
+
+  function toast(msg) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2000);
+  }
+
+  async function copy(text, okMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(okMsg);
+    } catch {
+      toast('复制失败，请手动选择复制');
+    }
+  }
+
+  document.getElementById('copy-mail').addEventListener('click', () => copy(EMAIL, '邮箱已复制'));
+  document.getElementById('copy-tpl').addEventListener('click', () => copy(TPL, '邮件模板已复制'));
+</script>
 </body>
 </html>
